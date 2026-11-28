@@ -56,6 +56,30 @@ export default function HomePage() {
   const [selectedGrade, setSelectedGrade] = useState("6");
   const [savedProfile, setSavedProfile] = useState<{ name: string; grade: string } | null>(null);
   const [quoteIndex, setQuoteIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("");
+
+  useEffect(() => {
+    const fullQuote = GLITCH_QUOTES[quoteIndex];
+    setDisplayedText("");
+    let i = 0;
+
+    const typeTimer = setInterval(() => {
+      i++;
+      setDisplayedText(fullQuote.slice(0, i));
+      if (i >= fullQuote.length) {
+        clearInterval(typeTimer);
+      }
+    }, 30);
+
+    return () => clearInterval(typeTimer);
+  }, [quoteIndex]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setQuoteIndex((prev) => (prev + 1) % GLITCH_QUOTES.length);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const stored = localStorage.getItem("numeriq_hero");
@@ -65,13 +89,6 @@ export default function HomePage() {
       setHeroName(parsed.name);
       setSelectedGrade(parsed.grade);
     }
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setQuoteIndex((prev) => (prev + 1) % GLITCH_QUOTES.length);
-    }, 5000);
-    return () => clearInterval(interval);
   }, []);
 
   const handleSaveProfile = (e: React.FormEvent) => {
@@ -222,28 +239,45 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-                {/* Right Holographic Character Showcase */}
+        {/* Right Holographic Character Showcase */}
         <div className="lg:col-span-5 flex flex-col items-center">
           <div className="relative w-full max-w-sm p-6 rounded-3xl bg-gradient-to-b from-purple-950/80 via-slate-900/90 to-slate-950 border border-fuchsia-500/45 shadow-[0_0_50px_rgba(168,85,247,0.25)] flex flex-col items-center text-center">
-            <div className="w-full flex items-center justify-between text-[11px] font-mono text-fuchsia-300 mb-4">
+            {/* Top Status Pill */}
+            <div className="w-full flex items-center justify-between text-[11px] font-mono text-fuchsia-300 mb-3">
               <span className="px-2.5 py-0.5 rounded bg-fuchsia-500/20 border border-fuchsia-500/40 font-bold">
                 ENTITY: GLITCH
               </span>
               <span className="text-cyan-400">THREAT: CRITICAL</span>
             </div>
 
-            {/* Glitch Character Pod */}
-            <div className="w-60 h-60 rounded-2xl bg-white p-3 flex items-center justify-center shadow-[0_0_30px_rgba(217,70,239,0.45)] overflow-hidden">
-              <img
-                src="/glitch-1.png"
-                alt="Glitch Character"
-                className="w-full h-full object-contain animate-float"
-              />
+            {/* Floating Comic Speech Bubble Aimed Right at Glitch's Face */}
+            <div className="relative z-20 -mb-6 self-start max-w-[260px] p-3.5 rounded-2xl bg-slate-950/95 border border-fuchsia-400/60 shadow-[0_0_25px_rgba(217,70,239,0.35)] text-left text-xs text-purple-100 font-mono">
+              <p className="leading-relaxed">
+                “{displayedText}
+                <span className="inline-block w-1.5 h-3.5 ml-0.5 bg-fuchsia-400 animate-pulse align-middle" />”
+              </p>
+              <button
+                type="button"
+                onClick={() => setQuoteIndex((prev) => (prev + 1) % GLITCH_QUOTES.length)}
+                className="mt-1.5 block ml-auto text-[10px] text-cyan-400 hover:text-cyan-300 cursor-pointer"
+              >
+                Next taunt ▸
+              </button>
+              {/* Speech Bubble Pointer Aiming Down-Right Toward Glitch's Face */}
+              <div className="absolute -bottom-2 right-8 w-3.5 h-3.5 bg-slate-950 border-r border-b border-fuchsia-400/60 rotate-45" />
             </div>
 
-            {/* Dialogue Box */}
-            <div className="mt-5 w-full p-4 rounded-2xl bg-slate-950/95 border border-purple-500/35 text-sm text-purple-200 font-mono min-h-[84px] flex items-center justify-center">
-              “{GLITCH_QUOTES[quoteIndex]}”
+            {/* Glitch Character Video Pod */}
+            <div className="w-64 h-64 rounded-2xl bg-black p-2 flex items-center justify-center shadow-[0_0_30px_rgba(217,70,239,0.45)] overflow-hidden border border-purple-500/40">
+              <video
+                key={selectedGrade}
+                src="/glitch-grade6.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-contain"
+              />
             </div>
           </div>
         </div>
