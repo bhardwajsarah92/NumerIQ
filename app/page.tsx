@@ -149,6 +149,12 @@ export default function HomePage() {
             <Link href="/lab" className="text-slate-300 hover:text-fuchsia-400 transition">
               Interactive Lab
             </Link>
+                        <Link
+              href="/report-card"
+              className="px-3.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-xs font-mono font-bold text-amber-200 transition"
+            >
+              Parent Alerts →
+            </Link>
             {savedProfile && (
               <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-mono">
                 HERO: {savedProfile.name} [GR.{savedProfile.grade}]
@@ -235,7 +241,7 @@ export default function HomePage() {
               href={`/lab?grade=${selectedGrade}`}
               className="px-7 py-3.5 rounded-xl font-bold bg-slate-900/90 hover:bg-slate-800 text-white border border-purple-500/40 transition"
             >
-              Enter Visual Lab
+              Enter Interactive Lab
             </Link>
           </div>
         </div>
