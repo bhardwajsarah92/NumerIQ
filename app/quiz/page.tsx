@@ -407,7 +407,7 @@ function QuizBattleContent() {
                     href="/learning-style"
                     className="flex-1 text-center py-3.5 px-6 rounded-xl font-extrabold bg-gradient-to-r from-cyan-400 to-purple-500 text-slate-950 hover:brightness-110 transition"
                   >
-                    Take 4-Question Learning Style Scan ✨
+                    Take 14-Question Learning Style Scan!
                   </Link>
                   <Link
                     href={`/lab?grade=${grade}`}
