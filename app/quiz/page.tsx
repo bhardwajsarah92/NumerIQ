@@ -111,7 +111,7 @@ function QuizBattleContent() {
   const progressPercent = Math.round(((currentIndex + 1) / questions.length) * 100);
 
   return (
-    <main className="relative min-h-screen bg-[#060811] text-slate-100 overflow-x-hidden selection:bg-fuchsia-500 selection:text-white">
+    <main className="relative min-h-screen flex flex-col justify-between bg-[#060811] text-slate-100 overflow-x-hidden selection:bg-fuchsia-500 selection:text-white">
       {/* Cyber Grid + Scanlines */}
       <div
         className="pointer-events-none fixed inset-0 z-0 opacity-30"
@@ -122,7 +122,8 @@ function QuizBattleContent() {
         }}
       />
       <div className="pointer-events-none fixed inset-0 z-0 scanlines" />
-
+   <div className="pointer-events-none fixed -bottom-32 -left-32 w-[28rem] h-[28rem] rounded-full bg-purple-600/20 blur-3xl z-0" />
+   <div className="pointer-events-none fixed -bottom-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-cyan-500/15 blur-3xl z-0" />
       {/* Top Navbar with Instant Grade Switcher */}
       <nav className="relative z-20 border-b border-purple-500/25 bg-[#060811]/85 backdrop-blur-xl sticky top-0">
         <div className="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
@@ -160,7 +161,7 @@ function QuizBattleContent() {
       </nav>
 
       {/* Main Battle Container */}
-      <section className="relative z-10 max-w-5xl mx-auto px-6 py-10">
+         <section className="relative z-10 w-full max-w-5xl mx-auto px-6 py-8 my-auto">
         {!isFinished ? (
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             {/* Left Side: Glitch Villain & Live Speech Bubble */}
@@ -331,6 +332,29 @@ function QuizBattleContent() {
           </div>
         )}
       </section>
+            {/* Bottom Sector Node Tracker & Sci-Fi Footer */}
+      <footer className="relative z-10 border-t border-purple-500/20 bg-[#060811]/80 backdrop-blur-md">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-1.5">
+            <span className="text-[11px] font-mono text-slate-400 mr-2">SECTOR NODES:</span>
+            {questions.map((q, idx) => (
+              <span
+                key={q.id}
+                className={`w-2.5 h-2.5 rounded-full transition-all ${
+                  idx < currentIndex
+                    ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
+                    : idx === currentIndex
+                    ? "bg-fuchsia-400 scale-125 animate-pulse"
+                    : "bg-slate-800"
+                }`}
+              />
+            ))}
+          </div>
+          <span className="text-[11px] font-mono text-slate-500">
+            NUMERIQ SYSTEM // MENTOR NUMI STANDBY
+          </span>
+        </div>
+      </footer>
     </main>
   );
 }
