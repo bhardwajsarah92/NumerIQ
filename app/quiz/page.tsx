@@ -126,13 +126,21 @@ function QuizBattleContent() {
    <div className="pointer-events-none fixed -bottom-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-cyan-500/15 blur-3xl z-0" />
       {/* Top Navbar with Instant Grade Switcher */}
       <nav className="relative z-20 border-b border-purple-500/25 bg-[#060811]/85 backdrop-blur-xl sticky top-0">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="glitch-title text-2xl font-black tracking-widest bg-gradient-to-r from-cyan-400 via-purple-400 to-fuchsia-500 bg-clip-text text-transparent"
-          >
-            NUMERIQ
-          </Link>
+                <div className="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <Link
+              href="/"
+              className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono font-bold text-slate-200 hover:text-cyan-300 transition"
+            >
+              ← Home
+            </Link>
+            <Link
+              href="/"
+              className="glitch-title text-2xl font-black tracking-widest bg-gradient-to-r from-cyan-400 via-purple-400 to-fuchsia-500 bg-clip-text text-transparent"
+            >
+              NUMERIQ
+            </Link>
+          </div>
 
           {/* Quick Grade Switcher for Easy Testing */}
           <div className="flex items-center gap-2 bg-slate-900 p-1 rounded-xl border border-slate-800">
@@ -161,24 +169,25 @@ function QuizBattleContent() {
       </nav>
 
       {/* Main Battle Container */}
-         <section className="relative z-10 w-full max-w-5xl mx-auto px-6 py-8 my-auto">
+      <section className="relative z-10 w-full max-w-6xl mx-auto px-6 py-10 my-auto">
         {!isFinished ? (
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
             {/* Left Side: Glitch Villain & Live Speech Bubble */}
-            <div className="lg:col-span-4 p-5 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-fuchsia-500/40 flex flex-col items-center text-center shadow-xl">
-              <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40 mb-3">
+            <div className="lg:col-span-4 p-6 rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-fuchsia-500/40 flex flex-col items-center text-center shadow-xl">
+              <span className="text-xs font-mono font-bold px-3 py-1 rounded bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40 mb-4">
                 GRADE {grade} // BOSS BATTLE
               </span>
 
               {/* Glitch Speech Bubble */}
-              <div className="relative mb-3 w-full p-3.5 rounded-2xl bg-slate-950 border border-purple-500/40 text-xs font-mono text-purple-200 leading-relaxed">
+              <div className="relative mb-4 w-full p-4 rounded-2xl bg-slate-950 border border-purple-500/40 text-sm font-mono text-purple-200 leading-relaxed">
                 “{glitchSpeech}”
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-slate-950 border-r border-b border-purple-500/40 rotate-45" />
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-slate-950 border-r border-b border-purple-500/40 rotate-45" />
               </div>
 
-              <div className="w-44 h-44 rounded-2xl bg-black p-2 border border-purple-500/30 overflow-hidden">
+                <div className="w-52 h-52 rounded-2xl bg-black p-2 border border-purple-500/30 overflow-hidden">
                 <video
-                  src="/glitch-grade6.mp4"
+                  key={grade}
+                  src={`/glitch-grade${grade}.mp4`}
                   autoPlay
                   loop
                   muted
@@ -186,8 +195,7 @@ function QuizBattleContent() {
                   className="w-full h-full object-contain"
                 />
               </div>
-
-              <div className="mt-4 w-full flex justify-between text-xs font-mono text-slate-400 border-t border-slate-800 pt-3">
+              <div className="mt-5 w-full flex justify-between text-xs font-mono text-slate-400 border-t border-slate-800 pt-3">
                 <span>HERO: {heroName}</span>
                 <span className="text-emerald-400 font-bold">
                   SCORE: {score}/{questions.length}
@@ -196,16 +204,16 @@ function QuizBattleContent() {
             </div>
 
             {/* Right Side: Question Card */}
-            <div className="lg:col-span-8 p-6 sm:p-8 rounded-3xl bg-slate-900/85 backdrop-blur-xl border border-cyan-500/30 shadow-2xl space-y-6">
+            <div className="lg:col-span-8 p-8 sm:p-10 rounded-3xl bg-slate-900/85 backdrop-blur-xl border border-cyan-500/30 shadow-2xl space-y-7">
               {/* Progress Bar */}
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <div className="flex justify-between text-xs font-mono text-slate-400">
                   <span>
-                    NODE {currentIndex + 1} OF {questions.length}
+                    QUESTION {currentIndex + 1} OF {questions.length}
                   </span>
                   <span className="text-cyan-400 uppercase">{currentQ.topic}</span>
                 </div>
-                <div className="w-full h-2.5 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
+                <div className="w-full h-3 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
                   <div
                     className="h-full bg-gradient-to-r from-cyan-400 via-purple-500 to-fuchsia-500 transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
@@ -214,9 +222,10 @@ function QuizBattleContent() {
               </div>
 
               {/* Question Text */}
-              <h2 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white leading-snug">
                 {currentQ.question}
               </h2>
+
               {/* Multiple Choice Options */}
               <div className="grid sm:grid-cols-2 gap-3.5">
                 {currentQ.options.map((option, idx) => {
@@ -276,61 +285,146 @@ function QuizBattleContent() {
           </div>
         ) : (
           /* VICTORY & NUMI AI MENTOR REPORT */
-          <div className="max-w-3xl mx-auto p-8 rounded-3xl bg-slate-900/90 backdrop-blur-xl border border-emerald-400/40 shadow-2xl space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6">
-              <div>
-                <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">
-                  // MISSION COMPLETE
-                </span>
-                <h1 className="text-3xl font-black text-white mt-1">
-                  Realm Restored, {heroName}!
-                </h1>
-              </div>
-              <div className="px-5 py-3 rounded-2xl bg-slate-950 border border-emerald-500/40 text-center">
-                <div className="text-2xl font-black text-emerald-400">
-                  {score} / {questions.length}
+          (() => {
+            // Determine Numi's Dragon Stage & Phrase based on score bracket
+            const numiStage =
+              score <= 6
+                ? {
+                    img: "/numi-low.mp4",
+                    rank: "STAGE I // HATCHLING SPARK",
+                    badgeColor: "text-amber-300 border-amber-400/40 bg-amber-500/15",
+                    phrase:
+                      "“Every great dragon starts with a single spark! Glitch caught you off guard today, so let’s rebuild your core skills step by step.”",
+                  }
+                : score <= 12
+                ? {
+                    img: "/numi-mid.gif",
+                    rank: "STAGE II // SKY GUARDIAN",
+                    badgeColor: "text-cyan-300 border-cyan-400/40 bg-cyan-500/15",
+                    phrase:
+                      "“Strong flying, Hero! You pushed Glitch back across most of the realm—a little targeted training will make you unstoppable!”",
+                  }
+                : {
+                    img: "/numi-high.gif",
+                    rank: "STAGE III // COSMIC DRAGON",
+                    badgeColor: "text-emerald-300 border-emerald-400/40 bg-emerald-500/15",
+                    phrase:
+                      "“LEGENDARY! Glitch’s corruption stood no chance against your mastery—you’ve awakened Numi’s full cosmic power!”",
+                  };
+
+            return (
+              <div className="max-w-4xl mx-auto p-8 sm:p-10 rounded-3xl bg-slate-900/90 backdrop-blur-xl border border-emerald-400/40 shadow-2xl space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6">
+                  <div>
+                    <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">
+                      // MISSION COMPLETE
+                    </span>
+                    <h1 className="text-3xl font-black text-white mt-1">
+                      Realm Restored, {heroName}!
+                    </h1>
+                  </div>
+                  <div className="px-5 py-3 rounded-2xl bg-slate-950 border border-emerald-500/40 text-center">
+                    <div className="text-2xl font-black text-emerald-400">
+                      {score} / {questions.length}
+                    </div>
+                    <div className="text-[11px] font-mono text-slate-400">QUESTIONS SOLVED</div>
+                  </div>
                 </div>
-                <div className="text-[11px] font-mono text-slate-400">NODES REPAIRED</div>
-              </div>
-            </div>
 
-            {/* Numi Gemini AI Study Plan Box */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-cyan-950/60 via-slate-950 to-purple-950/50 border border-cyan-400/40 space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
-                <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-cyan-300">
-                  NUMI // AI MENTOR PERSONALIZED STUDY PLAN
-                </h2>
-              </div>
+                {/* Numi Score-Based Dragon Showcase + Speech Bubble */}
+                <div className="p-6 rounded-2xl bg-gradient-to-br from-cyan-950/60 via-slate-950 to-purple-950/50 border border-cyan-400/40 grid md:grid-cols-12 gap-6 items-center">
+                  {/* Left: Numi Dragon Image & Rank */}
+                  <div className="md:col-span-4 flex flex-col items-center text-center">
+                    <span
+                      className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded border mb-3 ${numiStage.badgeColor}`}
+                    >
+                      {numiStage.rank}
+                    </span>
+                    <div className="w-40 h-40 rounded-2xl bg-black border border-cyan-400/50 shadow-[0_0_25px_rgba(6,182,212,0.3)] flex items-center justify-center overflow-hidden p-2">
+                      {numiStage.img.endsWith(".mp4") ? (
+                        <video
+                          key={numiStage.img}
+                          src={numiStage.img}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="w-full h-full object-contain"
+                        />
+                      ) : (
+                        <img
+                          src={numiStage.img}
+                          alt={numiStage.rank}
+                          className="w-full h-full object-contain"
+                        />
+                      )}
+                    </div>
+                  </div>
+                  {/* Right: Numi's Custom Score Phrase + Gemini Study Plan */}
+                  <div className="md:col-span-8 space-y-4">
+                    {/* Numi Speech Bubble */}
+                    <div className="p-4 rounded-2xl bg-slate-950/90 border border-cyan-400/40 text-sm font-mono text-cyan-200 leading-relaxed">
+                      {numiStage.phrase}
+                    </div>
 
-              {loadingNumi ? (
-                <p className="text-sm font-mono text-cyan-200 animate-pulse py-4">
-                  Numi is analyzing your battle patterns and generating your custom study plan...
-                </p>
-              ) : (
-                <div className="text-sm text-slate-200 leading-relaxed whitespace-pre-line">
-                  {numiAdvice}
+                    <div className="flex items-center gap-2">
+                      <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
+                      <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-cyan-300">
+                        NUMI // AI MENTOR PERSONALIZED STUDY PLAN
+                      </h2>
+                    </div>
+
+                    {loadingNumi ? (
+                      <p className="text-sm font-mono text-cyan-200 animate-pulse py-2">
+                        Numi is analyzing your battle patterns and generating your custom study plan...
+                      </p>
+                    ) : (
+                      <div className="text-sm text-slate-200 leading-relaxed space-y-2">
+                        {numiAdvice.split("\n").map((line, i) => {
+                          const cleanLine = line.replace(/\*\*/g, "").replace(/\*/g, "");
+                          const isHeading = /^[1-3]\./.test(cleanLine.trim());
+                          return (
+                            <p
+                              key={i}
+                              className={
+                                isHeading
+                                  ? "font-bold text-cyan-300 pt-1 text-base"
+                                  : "text-slate-200"
+                              }
+                            >
+                              {cleanLine}
+                            </p>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              )}
-            </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap gap-4 pt-2">
-              <Link
-                href={`/lab?grade=${grade}`}
-                className="flex-1 text-center py-3.5 px-6 rounded-xl font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 hover:brightness-110 transition"
-              >
-                Practice Weak Spots in Visual Lab →
-              </Link>
-              <button
-                onClick={() => handleSwitchGrade(grade)}
-                className="py-3.5 px-6 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 cursor-pointer transition"
-              >
-                Replay Mission
-              </button>
-            </div>
-          </div>
-        )}
+                {/* Action Buttons */}
+                <div className="flex flex-wrap gap-4 pt-2">
+                  <Link
+                    href="/learning-style"
+                    className="flex-1 text-center py-3.5 px-6 rounded-xl font-extrabold bg-gradient-to-r from-cyan-400 to-purple-500 text-slate-950 hover:brightness-110 transition"
+                  >
+                    Take 4-Question Learning Style Scan ✨
+                  </Link>
+                  <Link
+                    href={`/lab?grade=${grade}`}
+                    className="flex-1 text-center py-3.5 px-6 rounded-xl font-extrabold bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 hover:brightness-110 transition"
+                  >
+                    Practice Weak Spots in Visual Lab →
+                  </Link>
+                  <button
+                    onClick={() => handleSwitchGrade(grade)}
+                    className="py-3.5 px-6 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 cursor-pointer transition"
+                  >
+                    Replay Mission
+                  </button>
+                </div>
+              </div>
+            );
+        })())}
       </section>
             {/* Bottom Sector Node Tracker & Sci-Fi Footer */}
       <footer className="relative z-10 border-t border-purple-500/20 bg-[#060811]/80 backdrop-blur-md">

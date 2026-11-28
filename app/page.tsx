@@ -266,12 +266,11 @@ export default function HomePage() {
               {/* Speech Bubble Pointer Aiming Down-Right Toward Glitch's Face */}
               <div className="absolute -bottom-2 right-8 w-3.5 h-3.5 bg-slate-950 border-r border-b border-fuchsia-400/60 rotate-45" />
             </div>
-
             {/* Glitch Character Video Pod */}
             <div className="w-64 h-64 rounded-2xl bg-black p-2 flex items-center justify-center shadow-[0_0_30px_rgba(217,70,239,0.45)] overflow-hidden border border-purple-500/40">
               <video
                 key={selectedGrade}
-                src="/glitch-grade6.mp4"
+                src={`/glitch-grade${selectedGrade}.mp4`}
                 autoPlay
                 loop
                 muted
